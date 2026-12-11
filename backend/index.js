@@ -45,6 +45,37 @@ app.post('/api/tasks', (req, res) => {
   res.status(201).json(newTask);
 });
 
+// PUT: Update a task
+app.put('/api/tasks/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const task = tasks.find(task => task.id === id);
+
+  if (!task) {
+    return res.status(404).json({ error: 'Task not found' });
+  }
+
+  const { title, completed } = req.body;
+
+  if (title !== undefined) task.title = title;
+  if (completed !== undefined) task.completed = completed;
+
+  res.json(task);
+});
+
+// DELETE: Delete a task
+app.delete('/api/tasks/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const taskExists = tasks.some(task => task.id === id);
+
+  if (!taskExists) {
+    return res.status(404).json({ error: 'Task not found' });
+  }
+
+  tasks = tasks.filter(task => task.id !== id);
+
+  res.status(204).send();
+});
+
 // Start server
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
