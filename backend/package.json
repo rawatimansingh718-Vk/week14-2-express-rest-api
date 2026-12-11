@@ -1,0 +1,13 @@
+{
+  "name": "week14-2-express-api",
+  "version": "1.0.0",
+  "description": "Express REST API for Week 14_2 capstone project",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
